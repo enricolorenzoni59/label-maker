@@ -167,6 +167,14 @@ describe('media store — auto-resize-on-printer-connect', () => {
     window.localStorage.clear();
   });
 
+  it('starts with just one editable Hello text object', () => {
+    const designer = useDesignerStore();
+    loadFirstVisitDocument(designer);
+    expect(designer.document.objects).toMatchObject([
+      { type: 'text', content: 'Hello', locked: false },
+    ]);
+  });
+
   it.each(['before', 'after'])('restores the manual canvas %s sample startup', async order => {
     const media = useMediaStore();
     const printer = usePrinterStore();
