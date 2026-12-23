@@ -329,9 +329,11 @@ async function bootstrapAfterUnlock(): Promise<void> {
     }
   }
 
+  // Open a fresh sample without changing the last-opened library entry.
+  const freshSample = new URLSearchParams(window.location.search).get('sample') === '56x30';
   // 2. Last-opened design from the library, if any.
   const lastId = library.lastOpenedId;
-  if (lastId) {
+  if (lastId && !freshSample) {
     const doc = await library.loadDesign(lastId);
     if (doc) {
       designer.loadDocument(doc);

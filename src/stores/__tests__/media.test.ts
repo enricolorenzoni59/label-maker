@@ -167,9 +167,15 @@ describe('media store — auto-resize-on-printer-connect', () => {
     window.localStorage.clear();
   });
 
-  it('starts with just one editable Hello text object', () => {
+  it('starts with just Hello on a 56×30 canvas without USB', () => {
     const designer = useDesignerStore();
     loadFirstVisitDocument(designer);
+    expect(designer.document.canvas).toMatchObject({
+      widthDots: 661,
+      heightDots: 354,
+      dpi: 300,
+      orientation: 'vertical',
+    });
     expect(designer.document.objects).toMatchObject([
       { type: 'text', content: 'Hello', locked: false },
     ]);
@@ -193,7 +199,11 @@ describe('media store — auto-resize-on-printer-connect', () => {
     if (order === 'before') await restore();
     loadFirstVisitDocument(designer);
     media.syncPrinterMedia();
-    if (order === 'after') await restore();
+    if (order === 'after') {
+      designer.setCanvas({ widthDots: 696, heightDots: 472 });
+      designer.clearHistory();
+      await restore();
+    }
     printer.setDetectedMedia(makeMedia({ widthMm: 57, heightMm: 32 }));
     await Promise.resolve();
     expect(designer.document.canvas).toMatchObject({

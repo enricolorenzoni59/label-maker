@@ -6,8 +6,9 @@ type DesignerStore = ReturnType<typeof useDesignerStore>;
 
 export function loadFirstVisitDocument(designer: DesignerStore): void {
   designer.setCanvas({
-    widthDots: 696,
-    heightDots: 472,
+    // 56 × 30 mm at 300 dpi, including when USB is unavailable.
+    widthDots: 661,
+    heightDots: 354,
     dpi: 300,
     orientation: 'vertical',
   });
